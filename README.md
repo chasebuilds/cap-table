@@ -213,6 +213,10 @@ repo scan for the em dash character.
 - Y Combinator, SAFE documents page: https://www.ycombinator.com/documents (fetched 2026-12-05).
 - PyPI JSON API for the name check: https://pypi.org/pypi/cap-table/json (404 on 2026-12-05).
 
+## Related projects
+
+- [loan-amort](https://github.com/chasebuilds/loan-amort): loan amortization schedules and covenant tests
+
 ## License
 
 MIT, copyright chasebuilds. See `LICENSE`.
