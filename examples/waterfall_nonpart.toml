@@ -1,0 +1,17 @@
+# Example 4: 1x non-participating Series A over common.
+[company]
+name = "Gullwing Robotics"
+
+[[holders]]
+name = "Common holders"
+shares = 7_000_000
+
+[[holders]]
+name = "Harrow Capital"
+class = "Series A Preferred"
+shares = 3_000_000
+invested = 6_000_000
+
+[classes."Series A Preferred"]
+multiple = 1
+participating = false

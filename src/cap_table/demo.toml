@@ -1,0 +1,68 @@
+# Synthetic demo company. Every name and number is made up.
+[company]
+name = "Larkspur Fieldworks, Inc."
+
+[[holders]]
+name = "Mara Okonkwo-Vale"
+shares = 4_500_000
+
+[[holders]]
+name = "Teodor Quillan"
+shares = 3_500_000
+
+[pool]
+unallocated = 400_000
+granted = [{ holder = "Staff option grants", shares = 600_000, strike = 0.05 }]
+
+# MFN SAFE listed first, so it adopts the best terms of the SAFEs after it.
+[[safes]]
+name = "Pebblestone MFN SAFE"
+investor = "Pebblestone Angels"
+amount = 250_000
+type = "mfn"
+
+[[safes]]
+name = "Hollowbrook post-money SAFE"
+investor = "Hollowbrook Angels"
+amount = 750_000
+type = "post-money"
+cap = 8_000_000
+
+[[safes]]
+name = "Cinderpath post-money SAFE"
+investor = "Cinderpath Ventures"
+amount = 1_000_000
+type = "post-money"
+cap = 12_000_000
+discount = 0.20
+
+[[notes]]
+name = "Ridgeline bridge note"
+investor = "Ridgeline Syndicate"
+principal = 500_000
+rate = 0.06
+interest = "simple"
+issue_date = "2025-03-01"
+cap = 10_000_000
+cap_basis = "pre-money"
+discount = 0.20
+
+[[rounds]]
+name = "Series A"
+class = "Series A Preferred"
+date = "2026-09-01"
+pre_money = 24_000_000
+pool_target = 0.12
+pool_mode = "pre-money"
+investors = [{ name = "Northvane Capital", amount = 5_000_000 }, { name = "Ostrander Fund", amount = 1_000_000 }]
+preference = { multiple = 1, participating = false, seniority = 1 }
+
+[[rounds]]
+name = "Series B"
+class = "Series B Preferred"
+date = "2028-03-01"
+pre_money = 60_000_000
+pool_target = 0.10
+pool_mode = "pre-money"
+investors = [{ name = "Tallgrass Partners", amount = 15_000_000 }]
+preference = { multiple = 1, participating = true, participation_cap = 3, seniority = 2 }

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkspur Fieldworks, Inc. cap table</title>
+<style>
+:root {
+  --wall: #cdb9a3; --wall-2: #e9ddcf; --wood: #6b4a33; --wood-2: #8a6447; --floor: #b89a80; --glow: #fff6e6; --leaf: #6f7f52; --sofa-1: #4a3a30; --sofa-2: #2c221c;
+  --ink: #2a2019; --ink-2: rgba(42, 32, 25, .66); --ink-3: rgba(42, 32, 25, .42);
+  --glass: rgba(255, 250, 244, .20); --glass-edge: rgba(255, 255, 255, .55); --card: rgba(255, 252, 248, .52); --card-hi: rgba(255, 255, 255, .78); --solidcard: rgba(255, 252, 248, .86);
+  --shadow: rgba(70, 40, 20, .22);
+  --me: #e2583a; --good: #1f8a66; --good-bg: rgba(31, 154, 114, .14); --bad: #c8452c; --bad-bg: rgba(226, 88, 58, .14); --warn: #9a5f0c; --warn-bg: rgba(200, 130, 20, .15);
+  --solid: #2a2019; --solid-fg: #fbf5ee;
+  --c0: #e2583a; --c1: #2f6f9f; --c2: #1f9a72; --c3: #b8860b; --c4: #7b4fa0; --c5: #c2477a; --c6: #4a7d2c; --c7: #8a6447; --c8: #3c8f9a; --c9: #6b6b6b; --c10: #5b5bd6; --c11: #8b8b2e;
+  --f-ui: "Onest", "Segoe UI", system-ui, -apple-system, sans-serif; --f-num: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --r-lg: 28px; --r-md: 18px; --r-pill: 999px; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --wall: #2a1f19; --wall-2: #3b2c22; --wood: #1d140e; --wood-2: #33241a; --floor: #241a14; --glow: #ffb867; --leaf: #2f3a24;
+  --ink: #f6ece2; --ink-2: rgba(246, 236, 226, .70); --ink-3: rgba(246, 236, 226, .45);
+  --glass: rgba(34, 24, 18, .32); --glass-edge: rgba(255, 255, 255, .14); --card: rgba(48, 36, 28, .55); --card-hi: rgba(70, 54, 42, .75); --solidcard: rgba(40, 30, 23, .9);
+  --shadow: rgba(0, 0, 0, .45); --me: #ff7a55; --good: #4fd1a1; --good-bg: rgba(79, 209, 161, .14); --bad: #ff8a6a; --bad-bg: rgba(255, 122, 85, .16); --warn: #f0b45a; --warn-bg: rgba(240, 180, 90, .15);
+  --solid: #f6ece2; --solid-fg: #2a2019;
+  --c0: #ff7a55; --c1: #6fb0e0; --c2: #4fd1a1; --c3: #f0b45a; --c4: #b48ae0; --c5: #f07aa8; --c6: #9ccf6a; --c7: #d1a27a; --c8: #6fd0dc; --c9: #b0b0b0; --c10: #9a9af0; --c11: #c8c86a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --wall: #2a1f19; --wall-2: #3b2c22; --wood: #1d140e; --wood-2: #33241a; --floor: #241a14; --glow: #ffb867; --leaf: #2f3a24;
+  --ink: #f6ece2; --ink-2: rgba(246, 236, 226, .70); --ink-3: rgba(246, 236, 226, .45);
+  --glass: rgba(34, 24, 18, .32); --glass-edge: rgba(255, 255, 255, .14); --card: rgba(48, 36, 28, .55); --card-hi: rgba(70, 54, 42, .75); --solidcard: rgba(40, 30, 23, .9);
+  --shadow: rgba(0, 0, 0, .45); --me: #ff7a55; --good: #4fd1a1; --good-bg: rgba(79, 209, 161, .14); --bad: #ff8a6a; --bad-bg: rgba(255, 122, 85, .16); --warn: #f0b45a; --warn-bg: rgba(240, 180, 90, .15);
+  --solid: #f6ece2; --solid-fg: #2a2019;
+  --c0: #ff7a55; --c1: #6fb0e0; --c2: #4fd1a1; --c3: #f0b45a; --c4: #b48ae0; --c5: #f07aa8; --c6: #9ccf6a; --c7: #d1a27a; --c8: #6fd0dc; --c9: #b0b0b0; --c10: #9a9af0; --c11: #c8c86a; color-scheme: dark }
+* { box-sizing: border-box }
+html, body { min-height: 100%; margin: 0 }
+body { background: var(--wall); color: var(--ink); font-family: var(--f-ui); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; letter-spacing: -.02em }
+.room { position: fixed; inset: 0; z-index: 0; overflow: hidden;
+  background: radial-gradient(60% 50% at 78% 18%, var(--glow), transparent 70%), linear-gradient(180deg, var(--wall-2) 0%, var(--wall) 62%, var(--floor) 62.2%, var(--floor) 100%) }
+.room i { position: absolute; display: block }
+.room .panel { left: 0; top: 0; width: 13%; height: 70%; background: repeating-linear-gradient(90deg, var(--wood) 0 18px, var(--wood-2) 18px 22px) }
+.room .shelf { right: 6%; top: 8%; width: 30%; height: 46%; border-radius: 6px; background: linear-gradient(180deg, var(--wood-2), var(--wood)); box-shadow: inset 0 -14px 0 rgba(0,0,0,.18) }
+.room .board { right: 9%; top: 11%; width: 24%; height: 34%; border-radius: 6px; background: var(--wall-2); box-shadow: inset 0 0 0 6px var(--wood-2) }
+.room .pie { right: calc(9% + 7%); top: 16%; width: 10vw; height: 10vw; max-width: 160px; max-height: 160px; border-radius: 50%;
+  background: conic-gradient(var(--c0) 0 42%, var(--c1) 42% 68%, var(--c2) 68% 84%, var(--c3) 84% 100%); opacity: .85 }
+.room .sofa { left: -4%; bottom: 8%; width: 34%; height: 22%; border-radius: 40px 40px 12px 12px; background: linear-gradient(180deg, var(--sofa-1), var(--sofa-2)) }
+.room .lamp { left: 26%; top: 18%; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, var(--glow) 0%, transparent 65%) }
+.room .plant { right: 2%; bottom: 14%; width: 120px; height: 240px; border-radius: 60px 60px 20px 20px; background: radial-gradient(ellipse at 50% 30%, var(--leaf), transparent 70%) }
+.room .table { left: 40%; bottom: 4%; width: 26%; height: 9%; border-radius: 50%; background: radial-gradient(ellipse, var(--wood-2), var(--wood) 70%, transparent 72%) }
+.glass { background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%);
+  border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-edge), 0 24px 60px -20px var(--shadow) }
+.card { background: var(--card); border: 1px solid var(--glass-edge); border-radius: var(--r-md); box-shadow: inset 0 1px 0 var(--glass-edge);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), background .25s }
+.card.lift:hover { transform: translateY(-4px); background: var(--card-hi) }
+.card.solid-read { background: var(--solidcard) }
+.app { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px;
+  padding-block: 18px 110px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.bar { display: flex; align-items: center; gap: 12px; padding: 7px 8px; border-radius: var(--r-pill) }
+.who { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px; white-space: nowrap }
+.who b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--solid); color: var(--solid-fg); font-size: 11px; letter-spacing: .04em }
+.mid { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; max-width: 460px; margin: 0 auto; padding: 7px 14px; border-radius: var(--r-pill); background: var(--card); font-size: 13px; color: var(--ink-2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.mid .orb { flex: none; width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(var(--c0) 0 45%, var(--c1) 45% 75%, var(--c2) 75% 100%) }
+.chip { font: inherit; font-size: 12px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--card); white-space: nowrap; color: var(--ink-2); border: 0; cursor: pointer }
+.stage { border-radius: var(--r-lg); padding: clamp(18px, 3vw, 30px); min-height: 60vh }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 20px }
+h1 { margin: 0; font-size: clamp(24px, 3.4vw, 32px); font-weight: 600; letter-spacing: -.025em; text-wrap: balance }
+h3 { margin: 14px 0 6px; font-size: 13px; font-weight: 600; display: flex; gap: 6px; align-items: center }
+.sub { margin: 4px 0 0; color: var(--ink-2); max-width: 70ch }
+.tag { font-family: var(--f-num); font-size: 11px; padding: 7px 12px; border-radius: var(--r-pill); background: var(--solid); color: var(--solid-fg); white-space: nowrap }
+.view { display: flex; flex-direction: column; gap: 14px; animation: unfrost .45s cubic-bezier(.2,.8,.2,1) both }
+.view[hidden] { display: none }
+@keyframes unfrost { from { filter: blur(14px); opacity: .25; transform: scale(.985) } to { filter: none; opacity: 1; transform: none } }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.tile { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+.tile .lbl { font-size: 12px; color: var(--ink-2) }
+.tile .big { font-size: 28px; font-weight: 500; overflow-wrap: anywhere }
+.tile.solid { background: var(--solid); color: var(--solid-fg); border-color: transparent }
+.tile.solid .lbl, .tile.solid .note { color: inherit; opacity: .78 }
+.note { font-size: 12px; color: var(--ink-2) }
+.pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: var(--r-pill); width: fit-content; white-space: nowrap }
+.pill.good { background: var(--good-bg); color: var(--good) } .pill.warn { background: var(--warn-bg); color: var(--warn) }
+.pill.flat { background: var(--card); color: var(--ink-2) }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px }
+.panel-card { padding: 18px 20px; min-width: 0 }
+.panel-card h2 { margin: 0 0 8px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
+.panel-card p { margin: 0 0 10px; max-width: 72ch } .panel-card p:last-child { margin-bottom: 0 }
+.legend { display: flex; gap: 8px 14px; font-size: 12px; color: var(--ink-2); flex-wrap: wrap; margin-top: 10px }
+.legend span { display: inline-flex; align-items: center; gap: 6px }
+.sw { width: 14px; height: 8px; border-radius: 3px; display: inline-block }
+.obars { display: flex; flex-direction: column; gap: 10px }
+.obar { display: grid; grid-template-columns: minmax(110px, 180px) minmax(0, 1fr); gap: 14px; align-items: center }
+.oname { font-size: 13px; font-weight: 500 } .oname small { display: block; font-size: 11px; color: var(--ink-3); font-weight: 400 }
+.otrack { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--card) }
+.seg { display: block; height: 100%; border-right: 1px solid var(--solidcard) }
+.c0 { background: var(--c0) } .s0 { stroke: var(--c0) }
+.c1 { background: var(--c1) } .s1 { stroke: var(--c1) }
+.c2 { background: var(--c2) } .s2 { stroke: var(--c2) }
+.c3 { background: var(--c3) } .s3 { stroke: var(--c3) }
+.c4 { background: var(--c4) } .s4 { stroke: var(--c4) }
+.c5 { background: var(--c5) } .s5 { stroke: var(--c5) }
+.c6 { background: var(--c6) } .s6 { stroke: var(--c6) }
+.c7 { background: var(--c7) } .s7 { stroke: var(--c7) }
+.c8 { background: var(--c8) } .s8 { stroke: var(--c8) }
+.c9 { background: var(--c9) } .s9 { stroke: var(--c9) }
+.c10 { background: var(--c10) } .s10 { stroke: var(--c10) }
+.c11 { background: var(--c11) } .s11 { stroke: var(--c11) }
+
+.wf { width: 100%; height: auto; display: block }
+.wf .gl { stroke: var(--ink-3); stroke-opacity: .35; stroke-width: 1 }
+.wf .axl { stroke: var(--ink-2); stroke-width: 1.2 }
+.wf .ax { fill: var(--ink-2); font: 11px var(--f-num) }
+.wf .ln { fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round }
+.wf .bk { stroke: var(--ink); stroke-opacity: .45; stroke-dasharray: 4 4; stroke-width: 1 }
+.wf .bkm circle { fill: var(--solid) } .wf .bkm text { fill: var(--solid-fg); font: 600 10px var(--f-num) }
+.blist { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 6px }
+.blist .note { display: block }
+table { width: 100%; border-collapse: collapse; font-size: 13px }
+th { text-align: left; font-weight: 500; color: var(--ink-2); font-size: 12px; padding: 0 10px 8px; white-space: nowrap }
+td { padding: 8px 10px; border-top: 1px solid var(--glass-edge); vertical-align: top }
+td.small { font-size: 11.5px; color: var(--ink-2) }
+tbody tr:hover td { background: var(--card) }
+td.n, th.n { text-align: right; white-space: nowrap }
+tr.total td { font-weight: 600 }
+.scroll { overflow-x: auto } .scroll table { min-width: 400px } .scroll table.wide { min-width: 640px }
+.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; max-width: 78ch }
+code { font: 12px var(--f-num); background: var(--card); padding: 1px 5px; border-radius: 6px }
+.hint { font-size: 11.5px; color: var(--ink-3); margin-top: 10px }
+[data-tip] { cursor: help }
+.i { flex: none; display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; font-size: 10px; font-weight: 700; line-height: 1;
+  border: 1px solid currentColor; opacity: .7; font-family: var(--f-ui) }
+.tip { position: fixed; z-index: 30; left: 0; top: 0; max-width: min(320px, calc(100vw - 24px)); padding: 11px 13px; border-radius: 14px;
+  background: var(--solid); color: var(--solid-fg); font-size: 12.5px; line-height: 1.5; box-shadow: 0 14px 34px -10px var(--shadow);
+  pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s }
+.tip.on { opacity: 1; transform: none } .tip .t { display: block; font-weight: 600; margin-bottom: 3px }
+.dock { position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex; gap: 4px; padding: 6px; border-radius: var(--r-pill); max-width: calc(100vw - 24px); overflow-x: auto }
+.dock button { font: inherit; font-size: 13px; font-weight: 500; color: var(--ink-2); background: transparent; border: 0; padding: 9px 15px; border-radius: var(--r-pill); cursor: pointer; transition: background .2s, color .2s; white-space: nowrap }
+.dock button:hover { color: var(--ink) }
+.dock button[aria-current="page"] { background: var(--card-hi); color: var(--ink); box-shadow: 0 4px 14px -6px var(--shadow) }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--me); outline-offset: 2px }
+@media (prefers-reduced-motion: reduce) { .view { animation: none } .card, .tip, .dock button { transition: none } .card.lift:hover { transform: none } }
+@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) } .bar .chip.src { display: none } }
+@media (max-width: 520px) { .who span { display: none } .obar { grid-template-columns: minmax(0, 1fr) } .tile .big { font-size: 22px } .dock button { padding: 9px 11px; font-size: 12.5px } }
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true"><i class="panel"></i><i class="shelf"></i><i class="board"></i><i class="pie"></i><i class="lamp"></i><i class="sofa"></i><i class="plant"></i><i class="table"></i></div>
+<div class="app">
+  <header class="bar glass">
+    <div class="who"><b>CT</b><span>cap-table</span></div>
+    <div class="mid"><span class="orb" aria-hidden="true"></span>Larkspur Fieldworks, Inc.: ownership, conversions, exit payouts</div>
+    <span class="chip src">Synthetic data</span>
+    <button type="button" class="chip" id="theme">Dark mode</button>
+  </header>
+  <main class="stage glass" id="stage">
+<section class="view" data-view="overview">
+  <div class="head"><div><h1>Larkspur Fieldworks, Inc.: cap table and dilution</h1>
+    <p class="sub">Fully diluted ownership from the starting table through Series A, Series B, with SAFEs and notes converted at the
+    better of cap and discount. Synthetic data; a portfolio model, not legal, tax or investment advice.</p></div>
+    <span class="tag">2 round(s), 4 conversion(s)</span></div>
+  <div class="tiles"><div class="card lift tile"><span class="lbl">Last price per share</span><span class="big num">$3.466537</span><span class="pill flat">Series B</span></div><div class="card lift tile solid"><span class="lbl">Post-money at price</span><span class="big num">$75M</span><span class="note">21,635,425 shares FD</span></div><div class="card lift tile"><span class="lbl">Common ownership</span><span class="big num">37.0%</span><span class="pill warn">founders and other common</span></div><div class="card lift tile"><span class="lbl">Money in</span><span class="big num">$23.5M</span><span class="pill good">2 priced round(s) + conversions</span></div></div>
+  <section class="card panel-card"><h2>Ownership by stage <span class="i" data-tip="bars" tabindex="0">?</span></h2><div class="obars"><div class="obar"><div class="oname">Start<small class="num">9,000,000 sh</small></div><div class="otrack"><i class="seg c0" style="width:50.0000%" title="Mara Okonkwo-Vale: 50.00%"></i><i class="seg c1" style="width:38.8889%" title="Teodor Quillan: 38.89%"></i><i class="seg c2" style="width:6.6667%" title="Staff option grants: 6.67%"></i><i class="seg c3" style="width:4.4444%" title="Unallocated pool: 4.44%"></i></div></div><div class="obar"><div class="oname">Series A<small class="num">17,209,998 sh</small></div><div class="otrack"><i class="seg c0" style="width:26.1476%" title="Mara Okonkwo-Vale: 26.15%"></i><i class="seg c1" style="width:20.3370%" title="Teodor Quillan: 20.34%"></i><i class="seg c2" style="width:3.4863%" title="Staff option grants: 3.49%"></i><i class="seg c3" style="width:12.0000%" title="Unallocated pool: 12.00%"></i><i class="seg c4" style="width:2.1976%" title="Pebblestone Angels: 2.20%"></i><i class="seg c5" style="width:6.5929%" title="Hollowbrook Angels: 6.59%"></i><i class="seg c6" style="width:5.8603%" title="Cinderpath Ventures: 5.86%"></i><i class="seg c7" style="width:3.3782%" title="Ridgeline Syndicate: 3.38%"></i><i class="seg c8" style="width:16.6667%" title="Northvane Capital: 16.67%"></i><i class="seg c9" style="width:3.3333%" title="Ostrander Fund: 3.33%"></i></div></div><div class="obar"><div class="oname">Series B<small class="num">21,635,425 sh</small></div><div class="otrack"><i class="seg c0" style="width:20.7992%" title="Mara Okonkwo-Vale: 20.80%"></i><i class="seg c1" style="width:16.1772%" title="Teodor Quillan: 16.18%"></i><i class="seg c2" style="width:2.7732%" title="Staff option grants: 2.77%"></i><i class="seg c3" style="width:10.0000%" title="Unallocated pool: 10.00%"></i><i class="seg c4" style="width:1.7481%" title="Pebblestone Angels: 1.75%"></i><i class="seg c5" style="width:5.2443%" title="Hollowbrook Angels: 5.24%"></i><i class="seg c6" style="width:4.6616%" title="Cinderpath Ventures: 4.66%"></i><i class="seg c7" style="width:2.6872%" title="Ridgeline Syndicate: 2.69%"></i><i class="seg c8" style="width:13.2576%" title="Northvane Capital: 13.26%"></i><i class="seg c9" style="width:2.6515%" title="Ostrander Fund: 2.65%"></i><i class="seg c10" style="width:20.0000%" title="Tallgrass Partners: 20.00%"></i></div></div></div><div class="legend olegend"><span><i class="sw c0"></i>Mara Okonkwo-Vale</span><span><i class="sw c1"></i>Teodor Quillan</span><span><i class="sw c2"></i>Staff option grants</span><span><i class="sw c3"></i>Unallocated pool</span><span><i class="sw c4"></i>Pebblestone Angels</span><span><i class="sw c5"></i>Hollowbrook Angels</span><span><i class="sw c6"></i>Cinderpath Ventures</span><span><i class="sw c7"></i>Ridgeline Syndicate</span><span><i class="sw c8"></i>Northvane Capital</span><span><i class="sw c9"></i>Ostrander Fund</span><span><i class="sw c10"></i>Tallgrass Partners</span></div></section>
+  <section class="card panel-card solid-read"><h2>Fully diluted cap table after Series B</h2><div class="scroll"><table><thead><tr><th>Holder</th><th>Class</th><th class="n">Shares</th><th class="n">Ownership</th></tr></thead><tbody><tr><td>Mara Okonkwo-Vale</td><td>Common</td><td class="n num">4,500,000</td><td class="n num">20.799%</td></tr><tr><td>Teodor Quillan</td><td>Common</td><td class="n num">3,500,000</td><td class="n num">16.177%</td></tr><tr><td>Staff option grants</td><td>Options</td><td class="n num">600,000</td><td class="n num">2.773%</td></tr><tr><td>Unallocated pool</td><td>Option pool</td><td class="n num">2,163,542</td><td class="n num">10.000%</td></tr><tr><td>Pebblestone Angels</td><td>Series A Preferred</td><td class="n num">378,212</td><td class="n num">1.748%</td></tr><tr><td>Hollowbrook Angels</td><td>Series A Preferred</td><td class="n num">1,134,637</td><td class="n num">5.244%</td></tr><tr><td>Cinderpath Ventures</td><td>Series A Preferred</td><td class="n num">1,008,566</td><td class="n num">4.662%</td></tr><tr><td>Ridgeline Syndicate</td><td>Series A Preferred</td><td class="n num">581,384</td><td class="n num">2.687%</td></tr><tr><td>Northvane Capital</td><td>Series A Preferred</td><td class="n num">2,868,333</td><td class="n num">13.258%</td></tr><tr><td>Ostrander Fund</td><td>Series A Preferred</td><td class="n num">573,666</td><td class="n num">2.652%</td></tr><tr><td>Tallgrass Partners</td><td>Series B Preferred</td><td class="n num">4,327,085</td><td class="n num">20.000%</td></tr><tr class="total"><td>Total</td><td></td><td class="n num">21,635,425</td><td class="n num">100.000%</td></tr></tbody></table></div></section>
+</section>
+<section class="view" data-view="rounds" hidden>
+  <div class="head"><div><h1>Rounds, conversions and dilution</h1>
+  <p class="sub">Price per share is the pre-money valuation over the pre-money fully diluted shares, solved exactly with the
+  pool top-up and conversions inside that count (see Method).</p></div></div>
+  <div class="grid2"><section class="card panel-card solid-read"><h2>Series A <span class="pill flat">Series A Preferred</span></h2><div class="scroll"><table><tbody><tr><td>Pre-money</td><td class="n num">$24,000,000</td></tr><tr><td>New money</td><td class="n num">$6,000,000</td></tr><tr><td>Price per share</td><td class="n num">$1.743172</td></tr><tr><td>Pool mode</td><td class="n num">pre-money</td></tr><tr><td>Pool target</td><td class="n num">12.0%</td></tr><tr><td>New pool shares</td><td class="n num">1,665,200</td></tr><tr><td>Unallocated after</td><td class="n num">12.00%</td></tr><tr><td>Post-money at price</td><td class="n num">$29,999,991</td></tr></tbody></table></div><h3>Conversions <span class="i" data-tip="conv" tabindex="0">?</span></h3><div class="scroll"><table><thead><tr><th>Instrument</th><th>Regime</th><th class="n">Amount</th><th class="n">Price</th><th class="n">Shares</th><th class="n">Eff. pre</th></tr></thead><tbody><tr><td>Pebblestone MFN SAFE</td><td>cap</td><td class="n num">$250,000</td><td class="n num">$0.661004</td><td class="n num">378,212</td><td class="n num">$9.1M</td></tr><tr><td>Hollowbrook post-money SAFE</td><td>cap</td><td class="n num">$750,000</td><td class="n num">$0.661004</td><td class="n num">1,134,637</td><td class="n num">$9.1M</td></tr><tr><td>Cinderpath post-money SAFE</td><td>cap</td><td class="n num">$1,000,000</td><td class="n num">$0.991506</td><td class="n num">1,008,566</td><td class="n num">$13.7M</td></tr><tr><td>Ridgeline bridge note</td><td>cap</td><td class="n num">$545,123</td><td class="n num">$0.937629</td><td class="n num">581,384</td><td class="n num">$12.9M</td></tr></tbody></table></div><h3>Dilution</h3><div class="scroll"><table><thead><tr><th>Holder</th><th class="n">Before</th><th class="n">After</th><th class="n">Change</th></tr></thead><tbody><tr><td>Mara Okonkwo-Vale</td><td class="n num">50.00%</td><td class="n num">26.15%</td><td class="n num">-23.85%</td></tr><tr><td>Teodor Quillan</td><td class="n num">38.89%</td><td class="n num">20.34%</td><td class="n num">-18.55%</td></tr><tr><td>Staff option grants</td><td class="n num">6.67%</td><td class="n num">3.49%</td><td class="n num">-3.18%</td></tr><tr><td>Unallocated pool</td><td class="n num">4.44%</td><td class="n num">12.00%</td><td class="n num">7.56%</td></tr><tr><td>Pebblestone Angels</td><td class="n num">0.00%</td><td class="n num">2.20%</td><td class="n num">2.20%</td></tr><tr><td>Hollowbrook Angels</td><td class="n num">0.00%</td><td class="n num">6.59%</td><td class="n num">6.59%</td></tr><tr><td>Cinderpath Ventures</td><td class="n num">0.00%</td><td class="n num">5.86%</td><td class="n num">5.86%</td></tr><tr><td>Ridgeline Syndicate</td><td class="n num">0.00%</td><td class="n num">3.38%</td><td class="n num">3.38%</td></tr><tr><td>Northvane Capital</td><td class="n num">0.00%</td><td class="n num">16.67%</td><td class="n num">16.67%</td></tr><tr><td>Ostrander Fund</td><td class="n num">0.00%</td><td class="n num">3.33%</td><td class="n num">3.33%</td></tr></tbody></table></div></section><section class="card panel-card solid-read"><h2>Series B <span class="pill flat">Series B Preferred</span></h2><div class="scroll"><table><tbody><tr><td>Pre-money</td><td class="n num">$60,000,000</td></tr><tr><td>New money</td><td class="n num">$15,000,000</td></tr><tr><td>Price per share</td><td class="n num">$3.466537</td></tr><tr><td>Pool mode</td><td class="n num">pre-money</td></tr><tr><td>Pool target</td><td class="n num">10.0%</td></tr><tr><td>New pool shares</td><td class="n num">98,342</td></tr><tr><td>Unallocated after</td><td class="n num">10.00%</td></tr><tr><td>Post-money at price</td><td class="n num">$74,999,998</td></tr></tbody></table></div><h3>Dilution</h3><div class="scroll"><table><thead><tr><th>Holder</th><th class="n">Before</th><th class="n">After</th><th class="n">Change</th></tr></thead><tbody><tr><td>Mara Okonkwo-Vale</td><td class="n num">26.15%</td><td class="n num">20.80%</td><td class="n num">-5.35%</td></tr><tr><td>Teodor Quillan</td><td class="n num">20.34%</td><td class="n num">16.18%</td><td class="n num">-4.16%</td></tr><tr><td>Staff option grants</td><td class="n num">3.49%</td><td class="n num">2.77%</td><td class="n num">-0.71%</td></tr><tr><td>Unallocated pool</td><td class="n num">12.00%</td><td class="n num">10.00%</td><td class="n num">-2.00%</td></tr><tr><td>Pebblestone Angels</td><td class="n num">2.20%</td><td class="n num">1.75%</td><td class="n num">-0.45%</td></tr><tr><td>Hollowbrook Angels</td><td class="n num">6.59%</td><td class="n num">5.24%</td><td class="n num">-1.35%</td></tr><tr><td>Cinderpath Ventures</td><td class="n num">5.86%</td><td class="n num">4.66%</td><td class="n num">-1.20%</td></tr><tr><td>Ridgeline Syndicate</td><td class="n num">3.38%</td><td class="n num">2.69%</td><td class="n num">-0.69%</td></tr><tr><td>Northvane Capital</td><td class="n num">16.67%</td><td class="n num">13.26%</td><td class="n num">-3.41%</td></tr><tr><td>Ostrander Fund</td><td class="n num">3.33%</td><td class="n num">2.65%</td><td class="n num">-0.68%</td></tr><tr><td>Tallgrass Partners</td><td class="n num">0.00%</td><td class="n num">20.00%</td><td class="n num">20.00%</td></tr></tbody></table></div></section></div>
+</section>
+<section class="view" data-view="waterfall" hidden>
+  <div class="head"><div><h1>Exit waterfall</h1><p class="sub">Payout by class from $0 to $225M. Each
+  preferred class converts to common when that pays more, solved to a fixed point. Options are net of strike
+  <span class="i" data-tip="net" tabindex="0">?</span>.</p></div><span class="tag">6 breakpoints</span></div>
+  <section class="card panel-card"><h2>Payout by class <span class="i" data-tip="bk" tabindex="0">?</span></h2><svg class="wf" viewBox="0 0 920 420" role="img" aria-label="Payout by class against exit value"><line class="gl" x1="78" x2="900" y1="374.0" y2="374.0"/><text class="ax" x="70" y="378.0" text-anchor="end">$0</text><line class="gl" x1="78" x2="900" y1="309.6" y2="309.6"/><text class="ax" x="70" y="313.6" text-anchor="end">$18.5M</text><line class="gl" x1="78" x2="900" y1="245.2" y2="245.2"/><text class="ax" x="70" y="249.2" text-anchor="end">$37M</text><line class="gl" x1="78" x2="900" y1="180.8" y2="180.8"/><text class="ax" x="70" y="184.8" text-anchor="end">$55.5M</text><line class="gl" x1="78" x2="900" y1="116.4" y2="116.4"/><text class="ax" x="70" y="120.4" text-anchor="end">$74M</text><line class="gl" x1="78" x2="900" y1="52.0" y2="52.0"/><text class="ax" x="70" y="56.0" text-anchor="end">$92.5M</text><text class="ax" x="78.0" y="392" text-anchor="middle">$0</text><text class="ax" x="242.4" y="392" text-anchor="middle">$45M</text><text class="ax" x="406.8" y="392" text-anchor="middle">$90M</text><text class="ax" x="571.2" y="392" text-anchor="middle">$135M</text><text class="ax" x="735.6" y="392" text-anchor="middle">$180M</text><text class="ax" x="900.0" y="392" text-anchor="middle">$225M</text><line class="axl" x1="78" x2="900" y1="374" y2="374"/><line class="bk" x1="132.8" x2="132.8" y1="52" y2="374"/><g class="bkm"><circle cx="132.8" cy="40" r="9"/><text x="132.8" y="43.5" text-anchor="middle">1</text><title>Breakpoint 1: exit $15,000,000</title></g><line class="bk" x1="164.0" x2="164.0" y1="52" y2="374"/><g class="bkm"><circle cx="164.0" cy="40" r="9"/><text x="164.0" y="43.5" text-anchor="middle">2</text><title>Breakpoint 2: exit $23,545,123</title></g><line class="bk" x1="166.3" x2="166.3" y1="52" y2="374"/><g class="bkm"><circle cx="166.3" cy="20" r="9"/><text x="166.3" y="23.5" text-anchor="middle">3</text><title>Breakpoint 3: exit $24,161,478</title></g><line class="bk" x1="225.6" x2="225.6" y1="52" y2="374"/><g class="bkm"><circle cx="225.6" cy="40" r="9"/><text x="225.6" y="43.5" text-anchor="middle">4</text><title>Breakpoint 4: exit $40,393,190</title></g><line class="bk" x1="625.9" x2="625.9" y1="52" y2="374"/><g class="bkm"><circle cx="625.9" cy="40" r="9"/><text x="625.9" y="43.5" text-anchor="middle">5</text><title>Breakpoint 5: exit $149,970,003</title></g><line class="bk" x1="817.7" x2="817.7" y1="52" y2="374"/><g class="bkm"><circle cx="817.7" cy="40" r="9"/><text x="817.7" y="43.5" text-anchor="middle">6</text><title>Breakpoint 6: exit $202,470,005</title></g><path class="ln s0" d="M78.0,374.0 L88.3,374.0 L98.5,374.0 L108.8,374.0 L119.1,374.0 L129.4,374.0 L132.8,374.0 L139.7,374.0 L149.9,374.0 L160.2,374.0 L164.0,374.0 L166.3,372.6 L170.5,370.1 L180.8,364.1 L191.0,358.0 L201.3,351.9 L211.6,345.9 L221.8,339.8 L225.6,337.6 L232.1,335.1 L242.4,331.0 L252.7,327.0 L263.0,323.0 L273.2,319.0 L283.5,314.9 L293.8,310.9 L304.1,306.9 L314.3,302.9 L324.6,298.8 L334.9,294.8 L345.2,290.8 L355.4,286.8 L365.7,282.7 L376.0,278.7 L386.2,274.7 L396.5,270.7 L406.8,266.6 L417.1,262.6 L427.3,258.6 L437.6,254.6 L447.9,250.5 L458.2,246.5 L468.4,242.5 L478.7,238.5 L489.0,234.4 L499.3,230.4 L509.6,226.4 L519.8,222.4 L530.1,218.3 L540.4,214.3 L550.6,210.3 L560.9,206.3 L571.2,202.2 L581.5,198.2 L591.8,194.2 L602.0,190.2 L612.3,186.1 L622.6,182.1 L625.9,180.8 L632.9,177.3 L643.1,172.1 L653.4,167.0 L663.7,161.8 L673.9,156.6 L684.2,151.4 L694.5,146.3 L704.8,141.1 L715.1,135.9 L725.3,130.8 L735.6,125.6 L745.9,120.4 L756.1,115.2 L766.4,110.1 L776.7,104.9 L787.0,99.7 L797.2,94.5 L807.5,89.4 L817.7,84.2 L817.8,84.2 L828.1,80.2 L838.4,76.1 L848.6,72.1 L858.9,68.1 L869.2,64.1 L879.4,60.0 L889.7,56.0 L900.0,52.0"><title>Common</title></path><path class="ln s1" d="M78.0,374.0 L88.3,374.0 L98.5,374.0 L108.8,374.0 L119.1,374.0 L129.4,374.0 L132.8,374.0 L139.7,374.0 L149.9,374.0 L160.2,374.0 L164.0,374.0 L166.3,374.0 L170.5,373.8 L180.8,373.4 L191.0,372.9 L201.3,372.4 L211.6,372.0 L221.8,371.5 L225.6,371.4 L232.1,371.2 L242.4,370.9 L252.7,370.6 L263.0,370.3 L273.2,370.0 L283.5,369.7 L293.8,369.4 L304.1,369.1 L314.3,368.8 L324.6,368.5 L334.9,368.2 L345.2,367.9 L355.4,367.6 L365.7,367.3 L376.0,367.0 L386.2,366.7 L396.5,366.4 L406.8,366.1 L417.1,365.8 L427.3,365.4 L437.6,365.1 L447.9,364.8 L458.2,364.5 L468.4,364.2 L478.7,363.9 L489.0,363.6 L499.3,363.3 L509.6,363.0 L519.8,362.7 L530.1,362.4 L540.4,362.1 L550.6,361.8 L560.9,361.5 L571.2,361.2 L581.5,360.9 L591.8,360.6 L602.0,360.3 L612.3,360.0 L622.6,359.7 L625.9,359.6 L632.9,359.4 L643.1,359.0 L653.4,358.6 L663.7,358.2 L673.9,357.8 L684.2,357.4 L694.5,357.0 L704.8,356.6 L715.1,356.2 L725.3,355.9 L735.6,355.5 L745.9,355.1 L756.1,354.7 L766.4,354.3 L776.7,353.9 L787.0,353.5 L797.2,353.1 L807.5,352.8 L817.7,352.4 L817.8,352.4 L828.1,352.1 L838.4,351.8 L848.6,351.5 L858.9,351.2 L869.2,350.9 L879.4,350.6 L889.7,350.3 L900.0,350.0"><title>Options</title></path><path class="ln s2" d="M78.0,374.0 L88.3,374.0 L98.5,374.0 L108.8,374.0 L119.1,374.0 L129.4,374.0 L132.8,374.0 L139.7,367.5 L149.9,357.7 L160.2,347.9 L164.0,344.2 L166.3,344.2 L170.5,344.2 L180.8,344.2 L191.0,344.2 L201.3,344.2 L211.6,344.2 L221.8,344.2 L225.6,344.2 L232.1,342.1 L242.4,338.8 L252.7,335.6 L263.0,332.3 L273.2,329.0 L283.5,325.7 L293.8,322.4 L304.1,319.1 L314.3,315.8 L324.6,312.5 L334.9,309.2 L345.2,305.9 L355.4,302.6 L365.7,299.3 L376.0,296.0 L386.2,292.8 L396.5,289.5 L406.8,286.2 L417.1,282.9 L427.3,279.6 L437.6,276.3 L447.9,273.0 L458.2,269.7 L468.4,266.4 L478.7,263.1 L489.0,259.8 L499.3,256.5 L509.6,253.2 L519.8,250.0 L530.1,246.7 L540.4,243.4 L550.6,240.1 L560.9,236.8 L571.2,233.5 L581.5,230.2 L591.8,226.9 L602.0,223.6 L612.3,220.3 L622.6,217.0 L625.9,216.0 L632.9,213.1 L643.1,208.9 L653.4,204.6 L663.7,200.4 L673.9,196.2 L684.2,191.9 L694.5,187.7 L704.8,183.5 L715.1,179.2 L725.3,175.0 L735.6,170.8 L745.9,166.5 L756.1,162.3 L766.4,158.1 L776.7,153.8 L787.0,149.6 L797.2,145.4 L807.5,141.1 L817.7,136.9 L817.8,136.9 L828.1,133.6 L838.4,130.3 L848.6,127.0 L858.9,123.7 L869.2,120.4 L879.4,117.2 L889.7,113.9 L900.0,110.6"><title>Series A Preferred</title></path><path class="ln s3" d="M78.0,374.0 L88.3,364.2 L98.5,354.4 L108.8,344.6 L119.1,334.8 L129.4,325.0 L132.8,321.8 L139.7,321.8 L149.9,321.8 L160.2,321.8 L164.0,321.8 L166.3,321.0 L170.5,319.7 L180.8,316.4 L191.0,313.1 L201.3,309.8 L211.6,306.5 L221.8,303.3 L225.6,302.1 L232.1,300.7 L242.4,298.5 L252.7,296.3 L263.0,294.2 L273.2,292.0 L283.5,289.8 L293.8,287.6 L304.1,285.5 L314.3,283.3 L324.6,281.1 L334.9,278.9 L345.2,276.7 L355.4,274.6 L365.7,272.4 L376.0,270.2 L386.2,268.0 L396.5,265.9 L406.8,263.7 L417.1,261.5 L427.3,259.3 L437.6,257.2 L447.9,255.0 L458.2,252.8 L468.4,250.6 L478.7,248.4 L489.0,246.3 L499.3,244.1 L509.6,241.9 L519.8,239.7 L530.1,237.6 L540.4,235.4 L550.6,233.2 L560.9,231.0 L571.2,228.9 L581.5,226.7 L591.8,224.5 L602.0,222.3 L612.3,220.2 L622.6,218.0 L625.9,217.3 L632.9,217.3 L643.1,217.3 L653.4,217.3 L663.7,217.3 L673.9,217.3 L684.2,217.3 L694.5,217.3 L704.8,217.3 L715.1,217.3 L725.3,217.3 L735.6,217.3 L745.9,217.3 L756.1,217.3 L766.4,217.3 L776.7,217.3 L787.0,217.3 L797.2,217.3 L807.5,217.3 L817.7,217.3 L817.8,217.2 L828.1,215.1 L838.4,212.9 L848.6,210.7 L858.9,208.5 L869.2,206.4 L879.4,204.2 L889.7,202.0 L900.0,199.8"><title>Series B Preferred</title></path><text class="ax" x="489.0" y="414" text-anchor="middle">Exit value</text></svg><div class="legend"><span><i class="sw c0"></i>Common</span><span><i class="sw c1"></i>Options</span><span><i class="sw c2"></i>Series A Preferred</span><span><i class="sw c3"></i>Series B Preferred</span></div>
+  <p class="hint">Numbered markers are breakpoints. Lines are exact payouts at 81 grid points plus every breakpoint.</p></section>
+  <section class="card panel-card solid-read"><h2>Breakpoints</h2><ol class="blist"><li><b class="num">1. $15,000,000</b> <span class="note">Series B Preferred stops receiving (preference full or cap reached); Series A Preferred starts receiving</span></li><li><b class="num">2. $23,545,123</b> <span class="note">Series A Preferred stops receiving (preference full or cap reached); Common, Series B Preferred starts receiving</span></li><li><b class="num">3. $24,161,478</b> <span class="note">Options starts receiving</span></li><li><b class="num">4. $40,393,190</b> <span class="note">Series A Preferred: preference to convert</span></li><li><b class="num">5. $149,970,003</b> <span class="note">Series B Preferred: participate to participate (capped)</span></li><li><b class="num">6. $202,470,005</b> <span class="note">Series B Preferred: participate (capped) to convert</span></li></ol></section>
+  <section class="card panel-card solid-read"><h2>Payouts at sample exits</h2><div class="scroll"><table class="wide"><thead><tr><th>Exit</th><th class="n">Common</th><th class="n">Options</th><th class="n">Series A Preferred</th><th class="n">Series B Preferred</th><th>Decisions</th></tr></thead><tbody><tr><td class="num">$11.2M</td><td class="n num">$0</td><td class="n num">$0</td><td class="n num">$0</td><td class="n num">$11.2M</td><td class="small">Series A: pref, Series B: part.</td></tr><tr><td class="num">$22.5M</td><td class="n num">$0</td><td class="n num">$0</td><td class="n num">$7.5M</td><td class="n num">$15M</td><td class="small">Series A: pref, Series B: part.</td></tr><tr><td class="num">$45M</td><td class="n num">$12.3M</td><td class="n num">$895.3k</td><td class="n num">$10.1M</td><td class="n num">$21.7M</td><td class="small">Series A: conv., Series B: part.</td></tr><tr><td class="num">$90M</td><td class="n num">$30.8M</td><td class="n num">$2.3M</td><td class="n num">$25.2M</td><td class="n num">$31.7M</td><td class="small">Series A: conv., Series B: part.</td></tr><tr><td class="num">$135M</td><td class="n num">$49.3M</td><td class="n num">$3.7M</td><td class="n num">$40.3M</td><td class="n num">$41.7M</td><td class="small">Series A: conv., Series B: part.</td></tr><tr><td class="num">$225M</td><td class="n num">$92.5M</td><td class="n num">$6.9M</td><td class="n num">$75.6M</td><td class="n num">$50M</td><td class="small">Series A: conv., Series B: conv.</td></tr></tbody></table></div>
+  <p class="hint">pref = takes its liquidation preference, part. = participates, capped = participation cap reached, conv. = converted to common.</p></section>
+</section>
+<section class="view" data-view="method" hidden>
+  <div class="head"><div><h1>Method and limits</h1><p class="sub">How the numbers are made, in plain words.</p></div></div>
+  <div class="grid2">
+  <section class="card panel-card solid-read"><h2>Rounds</h2><ol class="steps">
+    <li>Price per share = pre-money valuation / pre-money fully diluted shares. That share count includes the
+      SAFE and note conversion shares and, in <code>pre-money</code> pool mode, the new pool shares.</li>
+    <li>The pool top-up makes the unallocated pool equal the target share of the post-round total. In pre-money mode
+      it only dilutes existing holders; in post-money mode it dilutes the new investors too.</li>
+    <li>Post-money SAFE at the cap: shares = amount / cap of a capitalization that counts all converting
+      securities but not the new pool top-up. Pre-money SAFE and default notes: price = cap / (pre-round shares +
+      pool increase), not counting other converting securities.</li>
+    <li>Everything is linear once each instrument's regime (cap or discount) is fixed, so it is solved exactly
+      with fractions, then regimes are re-checked until none changes.</li>
+    <li>Shares are rounded down; dropped fractions are reported as residue.</li></ol></section>
+  <section class="card panel-card solid-read"><h2>Waterfall</h2><ol class="steps">
+    <li>Preferences are paid by seniority tier, pari passu inside a tier.</li>
+    <li>The rest goes per share to common, converted and participating preferred, and in-the-money options.</li>
+    <li>Participation caps limit total return; the excess is shared by the others.</li>
+    <li>Conversion decisions are best responses repeated until no class wants to switch.</li></ol></section>
+  <section class="card panel-card solid-read"><h2>Limits</h2><ol class="steps">
+    <li>Not legal, tax or investment advice; not reviewed by a lawyer or accountant. Real deal documents control.</li>
+    <li>No vesting, no anti-dilution adjustments, no pay-to-play, no dividends, no warrants, no secondary sales.</li>
+    <li>All granted options are treated as exercisable at exit.</li></ol></section>
+  </div>
+</section>
+  </main>
+</div>
+<nav class="dock glass" aria-label="Views">
+  <button type="button" data-view="overview">Overview</button>
+  <button type="button" data-view="rounds">Rounds</button>
+  <button type="button" data-view="waterfall">Waterfall</button>
+  <button type="button" data-view="method">Method</button>
+</nav>
+<div class="tip" id="tip" role="tooltip"></div>
+<script>
+const TIPS = {
+  conv: '<span class="t">How a SAFE or note converts</span>It converts at the lower of its cap price and its discount price. "round" means neither beat the round price. Eff. pre is the conversion price times the pre-money share count.',
+  bars: '<span class="t">Ownership bars</span>Fully diluted: issued shares, granted options and the unallocated pool. One bar per stage; hover a segment for the holder and percent.',
+  bk: '<span class="t">Breakpoints</span>Exit values where some class\'s payout line changes slope: a preference fills up, a class converts to common, a participation cap binds, or an option strike is reached.',
+  net: '<span class="t">Options net of strike</span>Options are paid (price per share minus strike) when in the money, and nothing otherwise (treasury method).'
+};
+const tip = document.getElementById("tip");
+let tipFor = null;
+function showTip(el) {
+  const html = TIPS[el.dataset.tip]; if (!html) return hideTip();
+  tipFor = el; tip.innerHTML = html; tip.classList.add("on");
+  const r = el.getBoundingClientRect(), t = tip.getBoundingClientRect(), pad = 12;
+  let left = Math.max(pad, Math.min(r.left + r.width / 2 - t.width / 2, innerWidth - t.width - pad));
+  let top = r.top - t.height - 10; if (top < pad) top = Math.min(r.bottom + 10, innerHeight - t.height - pad);
+  tip.style.left = left + "px"; tip.style.top = Math.max(pad, top) + "px";
+}
+function hideTip() { tipFor = null; tip.classList.remove("on") }
+document.addEventListener("pointerover", e => { if (e.pointerType !== "mouse") return; const el = e.target.closest("[data-tip]"); if (el && el !== tipFor) showTip(el); else if (!el && tipFor) hideTip() });
+document.addEventListener("click", e => { const el = e.target.closest("[data-tip]"); if (el) { el === tipFor && e.pointerType !== "mouse" ? hideTip() : showTip(el) } else hideTip() });
+document.addEventListener("focusin", e => { const el = e.target.closest("[data-tip]"); if (el && e.target === el) showTip(el) });
+document.addEventListener("focusout", hideTip);
+document.addEventListener("keydown", e => { if (e.key === "Escape") hideTip() });
+addEventListener("scroll", hideTip, {passive: true});
+const params = new URLSearchParams(location.search);
+const root = document.documentElement, themeBtn = document.getElementById("theme");
+function applyTheme(t) { if (t === "dark" || t === "light") root.dataset.theme = t; else delete root.dataset.theme; themeBtn.textContent = (effective() === "dark" ? "Light" : "Dark") + " mode" }
+function effective() { return root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") }
+let saved = params.get("theme"); if (!saved) { try { saved = localStorage.getItem("cap-table-theme") } catch (_) {} }
+applyTheme(saved);
+themeBtn.addEventListener("click", () => { const t = effective() === "dark" ? "light" : "dark"; applyTheme(t); try { localStorage.setItem("cap-table-theme", t) } catch (_) {} });
+const views = [...document.querySelectorAll(".view")], buttons = [...document.querySelectorAll(".dock button")];
+function show(name, keep) {
+  hideTip();
+  if (!views.some(v => v.dataset.view === name)) name = "overview";
+  views.forEach(v => v.hidden = v.dataset.view !== name);
+  buttons.forEach(b => b.dataset.view === name ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  if (!keep) { try { history.replaceState(null, "", location.search + "#" + name) } catch (_) {} scrollTo({top: 0}) }
+}
+buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.view)));
+addEventListener("hashchange", () => show(location.hash.slice(1), true));
+show(location.hash.slice(1), true);
+</script>
+</body>
+</html>

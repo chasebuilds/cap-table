@@ -1,0 +1,25 @@
+# Example 2: a convertible note with simple interest; the 20% discount beats the cap.
+[company]
+name = "Quarry Lane Software"
+
+[[holders]]
+name = "Dev Arrowsmith"
+shares = 9_000_000
+
+[pool]
+unallocated = 1_000_000
+
+[[notes]]
+investor = "Larchmont Syndicate"
+principal = 500_000
+rate = 0.08
+interest = "simple"
+accrual_days = 365
+cap = 20_000_000
+cap_basis = "pre-money"
+discount = 0.20
+
+[[rounds]]
+name = "Seed"
+pre_money = 15_000_000
+investors = [{ name = "Okafor Partners", amount = 3_000_000 }]

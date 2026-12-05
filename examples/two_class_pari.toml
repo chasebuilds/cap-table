@@ -1,0 +1,25 @@
+# Example 5: Series A and Seed pari passu, both 1x non-participating; conversion decisions interact.
+[company]
+name = "Marrow & Finch Biotics"
+
+[[holders]]
+name = "Common holders"
+shares = 7_000_000
+
+[[holders]]
+name = "Pinecrest Seed Fund"
+class = "Seed Preferred"
+shares = 1_000_000
+invested = 1_000_000
+
+[[holders]]
+name = "Bellweather Growth"
+class = "Series A Preferred"
+shares = 2_000_000
+invested = 4_000_000
+
+[classes."Seed Preferred"]
+seniority = 1
+
+[classes."Series A Preferred"]
+seniority = 1

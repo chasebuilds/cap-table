@@ -1,0 +1,17 @@
+# Example 3: a 20% post-round pool target negotiated into the pre-money.
+[company]
+name = "Tidewater Labs"
+
+[[holders]]
+name = "Noor Halvorsen"
+shares = 9_000_000
+
+[pool]
+unallocated = 1_000_000
+
+[[rounds]]
+name = "Series A"
+pre_money = 16_000_000
+pool_target = 0.20
+pool_mode = "pre-money"
+investors = [{ name = "Kestrel Ventures", amount = 4_000_000 }]

@@ -1,0 +1,5 @@
+{
+  "company": {"name": "Saffron Grid"},
+  "holders": [{"name": "Founders", "shares": 9000000}],
+  "pool": {"granted": [{"holder": "Staff options", "shares": 1000000, "strike": 1}]}
+}

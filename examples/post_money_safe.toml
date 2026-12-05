@@ -1,0 +1,21 @@
+# Example 1: one post-money SAFE, then a priced round. Synthetic names.
+[company]
+name = "Brindle Optics"
+
+[[holders]]
+name = "Iris Calloway"
+shares = 8_000_000
+
+[pool]
+unallocated = 1_000_000
+
+[[safes]]
+investor = "Fernwood Angels"
+amount = 1_000_000
+type = "post-money"
+cap = 10_000_000
+
+[[rounds]]
+name = "Series A"
+pre_money = 20_000_000
+investors = [{ name = "Saltmarsh Capital", amount = 5_000_000 }]
